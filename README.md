@@ -1,121 +1,55 @@
-# Victor Nguyen - Product Software Engineer Portfolio
+# Dativerse
 
-A modern, responsive portfolio website built with React, Vite, Tailwind CSS, and Framer Motion.
+Personal site for Dat, a fullstack software engineer: "I get paid by saving you money."
+Built with Next.js (App Router) and Tailwind CSS v4 and exported as a fully static site (SSG).
 
-## Features
+## Develop
 
-- **Dark Mode**: Toggle between light and dark themes with persistent storage
-- **Smooth Animations**: Page scroll animations using Framer Motion and Intersection Observer
-- **Responsive Design**: Fully responsive across all devices
-- **Contact Form**: Integrated with EmailJS for sending messages
-- **Project Showcase**: Filterable project gallery
-- **Skills Display**: Animated skill progress bars
-- **SEO Optimized**: Meta tags and Open Graph support
-
-## Tech Stack
-
-- **Frontend**: React 18
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Forms**: EmailJS
-- **Icons**: React Icons
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 16+ and npm
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd Portfolio
-```
-
-2. Install dependencies:
 ```bash
 npm install
+npm run dev        # http://localhost:3000
 ```
 
-3. Set up environment variables:
-   - Copy `.env.example` to `.env`
-   - Add your EmailJS credentials from https://www.emailjs.com/
-
-4. Start the development server:
-```bash
-npm run dev
-```
-
-5. Open http://localhost:5173 in your browser
-
-## Build for Production
+## Build
 
 ```bash
-npm run build
+npm run build      # static output in ./out
+npm start          # preview ./out locally
 ```
 
-The built files will be in the `dist/` directory.
+Deploy `out/` to any static host (GitHub Pages, Cloudflare Pages, Netlify, S3, Nginx, ...).
 
-## Customization
+### Domain & SEO
 
-### Personal Information
+The canonical domain (`https://dativerse.com`) is used for the canonical URL, sitemap,
+robots.txt, structured data and share previews. To build for another domain:
 
-Update your personal details in:
-- `src/data/personal.js` - Name, bio, social links, etc.
-- `src/data/projects.js` - Your projects
-- `src/data/skills.js` - Your skills and proficiency levels
-
-### Images
-
-- Add your profile photo to `/public` or `/src/assets`
-- Add project screenshots to `/public/projects/`
-- Update image paths in the data files
-
-### EmailJS Setup
-
-1. Create an account at [EmailJS](https://www.emailjs.com/)
-2. Add an email service (Gmail recommended)
-3. Create an email template with variables: `{{from_name}}`, `{{from_email}}`, `{{subject}}`, `{{message}}`
-4. Get your Service ID, Template ID, and Public Key
-5. Add them to your `.env` file
-
-### Colors and Theme
-
-Customize colors in `tailwind.config.js`:
-- Primary colors
-- Dark mode colors
-- Animations
-
-## Project Structure
-
-```
-Portfolio/
-├── public/
-│   └── projects/              # Project screenshots
-├── src/
-│   ├── components/
-│   │   ├── layout/            # Navbar, Footer
-│   │   ├── sections/          # Hero, About, Projects, Skills, Contact
-│   │   └── ui/                # Reusable UI components
-│   ├── context/               # Theme context
-│   ├── hooks/                 # Custom hooks
-│   ├── data/                  # Data files
-│   ├── utils/                 # Utilities
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── tailwind.config.js
-├── vite.config.js
-└── package.json
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build
 ```
 
-## License
+Generated at build time (all static files in `out/`):
 
-MIT License - see LICENSE file for details
+| File                    | Source                               | Purpose                                   |
+| ----------------------- | ------------------------------------ | ----------------------------------------- |
+| `og-image.png`          | `app/og-image.png/route.jsx`         | Link preview image (LinkedIn, X, Slack…)  |
+| `apple-touch-icon.png`  | `app/apple-touch-icon.png/route.jsx` | iOS home-screen icon                      |
+| `manifest.webmanifest`  | `app/manifest.js`                    | Install name, colours, icons              |
+| `robots.txt`            | `app/robots.js`                      | Crawl rules + sitemap location            |
+| `sitemap.xml`           | `app/sitemap.js`                     | Page list for search engines              |
 
-## Contact
+Titles, description and share-image text live in `seo` / `ogImage` in `data/site.js`;
+schema.org JSON-LD (WebSite, Person, Organization) is in `components/StructuredData.jsx`.
 
-For questions or feedback, please reach out through the contact form on the website.
+## Editing content
+
+All copy, links (email, LinkedIn) and section data, including the animated short's scenes, live in [`data/site.js`](data/site.js).
+Components under `components/sections` only render that data.
+
+| Path                         | Purpose                                     |
+| ---------------------------- | ------------------------------------------- |
+| `app/layout.jsx`             | Fonts (Space Grotesk, Inter, JetBrains Mono), SEO metadata |
+| `app/globals.css`            | Design tokens (colors, fonts) via `@theme`   |
+| `components/sections/*`      | One file per page section                    |
+| `components/ui/*`            | Buttons, icons, section shell                |
+| `components/short/*`         | Animated short rendered in the browser: player, scene visuals, and `audio.js` (soundtrack + sound effects synthesized with the Web Audio API — no audio files, nothing to license) |

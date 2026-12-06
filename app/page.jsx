@@ -1,25 +1,29 @@
-'use client'
-
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
-import Hero from '@/components/sections/Hero'
-import Projects from '@/components/sections/Projects'
-import Skills from '@/components/sections/Skills'
-import Contact from '@/components/sections/Contact'
-import ScrollToTop from '@/components/ui/ScrollToTop'
+import Navbar from "@/components/sections/Navbar";
+import Hero from "@/components/sections/Hero";
+import Watch from "@/components/sections/Watch";
+import Checkpoint from "@/components/sections/Checkpoint";
+import Savings from "@/components/sections/Savings";
+import WhoIHelp from "@/components/sections/WhoIHelp";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/sections/Footer";
+import StructuredData from "@/components/StructuredData";
 
 export default function Home() {
   return (
-    <div className="bg-light-bg dark:bg-dark-bg text-light-text-primary dark:text-dark-text-primary min-h-screen antialiased">
+    <>
       <Navbar />
-      <main className="relative">
+      <main>
         <Hero />
-        <Skills />
-        <Projects />
+        <Watch />
+        <Checkpoint />
+        <Savings />
+        <WhoIHelp />
+        <HowItWorks />
         <Contact />
       </main>
       <Footer />
-      <ScrollToTop />
-    </div>
-  )
+      <StructuredData />
+    </>
+  );
 }
