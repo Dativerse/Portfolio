@@ -295,7 +295,7 @@ export const audience = {
     },
     {
       title: "Enterprise",
-      body: ".NET system audits, legacy optimization, integration checkpoints across teams.",
+      body: "System audits, legacy optimization, integration checkpoints across teams.",
       highlight: true,
     },
   ],
